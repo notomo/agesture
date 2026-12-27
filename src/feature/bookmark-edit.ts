@@ -71,7 +71,7 @@ export function buildMoveDestination({
   position: DropPosition;
 }): MoveDestination | undefined {
   if (position === "into") {
-    return { parentId: target.id };
+    return { parentId: target.id, index: 0 };
   }
   if (target.parentId === undefined || target.index === undefined) {
     return undefined;

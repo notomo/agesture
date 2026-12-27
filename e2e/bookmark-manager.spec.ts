@@ -45,6 +45,26 @@ async function getChildren(background: Worker, parentId: string) {
   );
 }
 
+async function getFolderChildTitles(
+  background: Worker,
+  { parentId, title }: { parentId: string; title: string },
+) {
+  return await background.evaluate(
+    async ({ parentId, title }) => {
+      const folder = (await chrome.bookmarks.getChildren(parentId)).find(
+        (x) => x.title === title,
+      );
+      if (!folder) {
+        throw new Error(`${title} is not found`);
+      }
+      return (await chrome.bookmarks.getChildren(folder.id)).map(
+        (x) => x.title,
+      );
+    },
+    { parentId, title },
+  );
+}
+
 function bookmarkList(page: Page) {
   return page.getByRole("list", { name: "Bookmarks" });
 }
@@ -258,7 +278,7 @@ test.describe("bookmark manager", () => {
     await page.mouse.up();
   });
 
-  test("moves into folder", async ({ page, background }) => {
+  test("moves to top of folder", async ({ page, background }) => {
     await dragTo({
       source: row(page, "b"),
       target: row(page, "work"),
@@ -268,6 +288,12 @@ test.describe("bookmark manager", () => {
     await expect
       .poll(() => getChildTitles(background, barId))
       .toEqual(["work", "a", "c", "d"]);
+    expect(
+      await getFolderChildTitles(background, {
+        parentId: barId,
+        title: "work",
+      }),
+    ).toEqual(["b", "docs"]);
   });
 
   test("deletes from menu and undoes", async ({ page, background }) => {
@@ -459,6 +485,12 @@ test.describe("bookmark manager", () => {
     await expect
       .poll(() => getChildTitles(background, barId))
       .toEqual(["work", "a", "b"]);
+    expect(
+      await getFolderChildTitles(background, {
+        parentId: barId,
+        title: "work",
+      }),
+    ).toEqual(["c", "d", "docs"]);
     await row(page, "work").getByRole("link").click();
     await expect(row(page, "c")).toBeVisible();
     await expect(row(page, "d")).toBeVisible();

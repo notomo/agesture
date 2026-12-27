@@ -98,9 +98,10 @@ describe("buildMoveDestination", () => {
     ).toEqual({ parentId: "10", index: 3 });
   });
 
-  it("appends to folder for into", () => {
+  it("uses the top of folder for into", () => {
     expect(buildMoveDestination({ target: folder, position: "into" })).toEqual({
       parentId: "12",
+      index: 0,
     });
   });
 });

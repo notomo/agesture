@@ -44,6 +44,9 @@ Actions are defined in `src/feature/action.ts` with:
 ## Development Commands
 
 ```bash
+# Set up a new environment (dependencies, generated types, e2e browser, git hooks)
+npm run setup
+
 # Start development server
 npm run dev
 

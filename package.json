@@ -16,7 +16,7 @@
     "e2e": "wxt build && playwright test",
     "check_all": "npm run format && npm run check && npm run typecheck && npm run test && npm run e2e",
     "deploy_for_local": "npm run build && mkdir -p $AGESTURE_LOCAL && cp -rf ./.output/chrome-mv3/* $AGESTURE_LOCAL",
-    "setup": "git config --local include.path ../.gitconfig"
+    "setup": "npm ci && wxt prepare && playwright install chromium && git config --local include.path ../.gitconfig"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

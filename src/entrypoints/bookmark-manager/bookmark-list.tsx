@@ -4,7 +4,7 @@ import { type BookmarkNode, isFolder } from "@/src/feature/bookmark-path";
 import { cn } from "@/src/lib/tailwind";
 import { type DragAndDrop, dropIndicatorClass } from "./folder-tree";
 import { FolderIcon, MoreIcon } from "./icons";
-import { DropdownMenu, MenuItem, useMenuDismiss } from "./menu";
+import { DropdownMenu, MenuItem, MenuSeparator, useMenuDismiss } from "./menu";
 import { BOOKMARK_ID_ATTRIBUTE } from "./selection";
 
 function faviconUrl(pageUrl: string) {
@@ -89,6 +89,7 @@ export const BookmarkMenuItems = ({
           onClick={select(() => navigator.clipboard.writeText(node.url ?? ""))}
         />
       )}
+      <MenuSeparator />
       <MenuItem label="Delete" onClick={select(() => onRemove(node))} />
     </>
   );

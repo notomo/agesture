@@ -2,8 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Point } from "@/src/feature/direction";
 import { cn } from "@/src/lib/tailwind";
 
+// stands out from the list, which has bg-white / dark:bg-gray-800
 const MENU_CLASS =
-  "z-10 w-40 rounded bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10";
+  "z-20 w-40 rounded-md bg-white py-1 shadow-xl shadow-black/30 ring-1 ring-gray-400 dark:bg-gray-700 dark:shadow-black/60 dark:ring-gray-400";
 
 /**
  * Closes the menu by mousedown outside of it or Escape.
@@ -56,11 +57,15 @@ export const MenuItem = ({
   <button
     type="button"
     role="menuitem"
-    className="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
+    className="block w-full px-4 py-2 text-left text-sm hover:bg-gray-200 dark:hover:bg-gray-600"
     onClick={onClick}
   >
     {label}
   </button>
+);
+
+export const MenuSeparator = () => (
+  <hr className="my-1 border-gray-300 dark:border-gray-500" />
 );
 
 export const DropdownMenu = ({ children }: { children: React.ReactNode }) => (

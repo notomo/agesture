@@ -98,7 +98,8 @@ export const EditDialog = ({
     <dialog
       ref={dialogRef}
       aria-labelledby={`${id}-title`}
-      // close by Escape
+      // close by Escape or click outside
+      closedby="any"
       onClose={onClose}
       className="m-auto w-full max-w-md rounded-lg bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/40 dark:bg-gray-800 dark:text-gray-100"
     >

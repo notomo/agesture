@@ -351,6 +351,35 @@ test.describe("bookmark manager", () => {
     await expect(row(page, "new folder")).toBeVisible();
   });
 
+  for (const name of ["Add bookmark", "Add folder"]) {
+    test(`closes ${name} dialog by clicking outside`, async ({ page }) => {
+      await page.getByRole("button", { name }).click();
+      const dialog = page.getByRole("dialog", { name });
+      const box = await dialog.boundingBox();
+      if (!box) {
+        throw new Error("dialog is not visible");
+      }
+
+      // inside padding
+      await page.mouse.click(box.x + 5, box.y + 5);
+      await expect(dialog).toBeVisible();
+
+      // e.g. selecting text beyond the dialog
+      await dialog.getByLabel("Name").hover();
+      await page.mouse.down();
+      await page.mouse.move(box.x - 20, box.y + 5);
+      await page.mouse.up();
+      await expect(dialog).toBeVisible();
+
+      await page.mouse.click(box.x - 20, box.y + 5);
+      await expect(dialog).toBeHidden();
+
+      // can be opened again
+      await page.getByRole("button", { name }).click();
+      await expect(dialog).toBeVisible();
+    });
+  }
+
   test("deletes from row context menu", async ({ page, background }) => {
     await row(page, "b").click({ button: "right" });
     const menu = page.getByRole("menu");

@@ -19,7 +19,7 @@
     "setup": "npm ci && wxt prepare && playwright install chromium && git config --local include.path ../.gitconfig"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
